@@ -1,0 +1,50 @@
+DOMPED - panduan pasang
+
+A. PASANG DI INTERNET (pilih satu)
+  Netlify (paling mudah)
+    1. Daftar/login di https://app.netlify.com
+    2. Buka https://app.netlify.com/drop lalu tarik folder "domped" hasil ekstrak.
+    3. Catat alamatnya, misalnya https://nama-anda.netlify.app
+  Vercel
+    1. Login di https://vercel.com/drop, masukkan folder atau ZIP, tekan Deploy.
+  GitHub Pages
+    1. Buat repository baru (Public), lalu "Add file > Upload files".
+    2. Unggah SEMUA file di dalam folder ini (bukan foldernya).
+    3. Settings > Pages > Deploy from a branch > main / (root) > Save.
+    4. Alamat: https://USERNAME.github.io/NAMA-REPO/
+
+B. SIAPKAN GOOGLE DRIVE (sekali saja)
+  1. Buka https://console.cloud.google.com lalu buat project "DOMPED".
+  2. APIs & Services > Library > cari "Google Drive API" > Enable.
+  3. Google Auth Platform > Branding: isi nama aplikasi dan email.
+  4. Audience: pilih External, lalu "Publish app" (In production).
+  5. Data Access: tambahkan scope .../auth/drive.file
+  6. Clients > Create client > Web application.
+     Authorized JavaScript origins: alamat situs Anda TANPA garis miring
+     dan TANPA nama folder. Contoh:
+       https://nama-anda.netlify.app
+       https://username.github.io
+  7. Salin Client ID (akhiran .apps.googleusercontent.com).
+     Client secret tidak dipakai, jangan dimasukkan di mana pun.
+
+  8. Buka file config.js, tempel Client ID di antara tanda kutip,
+     simpan, lalu unggah ulang. Cukup sekali oleh pemilik aplikasi;
+     pengguna lain tidak perlu mengisi apa pun.
+
+C. DI HP (setiap pengguna)
+  1. Buka alamat situs di Chrome (Android) atau Safari (iPhone).
+  2. Ketuk tombol "Install ke HP" di bagian atas.
+     Di iPhone, ikuti petunjuk yang muncul.
+  3. Buka dari ikon DOMPED, ketuk tombol awan di kanan atas,
+     lalu login dengan akun Google sendiri.
+
+CATATAN
+  - Di Drive akan muncul file domped-data.json. Jangan diubah atau dihapus.
+  - Ganti HP: pasang lagi, ketuk Sinkron, login akun Google yang sama.
+  - Satu HP untuk satu pengguna. Kalau ganti akun Google di HP yang sama,
+    catatan yang ada di HP ikut tergabung ke akun baru.
+  - Sinkron otomatis hanya berjalan sekitar 1 jam setelah login.
+    Setelah itu ketuk tombol awan di kanan atas.
+  - Jika login tidak muncul saat dibuka dari ikon (terutama iPhone),
+    pakai langsung di browser. Sinkron dulu sebelum berpindah, karena
+    penyimpanan ikon dan browser bisa terpisah.
